@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import articles from '../data/articles.json';
+import guides from '../data/guides.json';
+
+const lead = articles[0]!;
+const usefulGuides = guides.slice(0, 3);
+---
+
+<BaseLayout title="GTA Bangla Hub" description="GTA VI খেলার সময় পাশে রাখার মতো বাংলা সঙ্গী—যাচাইকৃত খবর, স্পয়লার-নিরাপদ গাইড, সেভ করা পড়া ও ব্যক্তিগত চেকলিস্ট।">
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <p class="kicker">বাংলা GTA VI প্লেয়ারদের জন্য</p>
+        <h1>খবর কম।<br /><em>কাজের তথ্য বেশি।</em></h1>
+        <p class="home-hero-lede">খেলার আগে কী সেট করবেন, কোন খবর সত্য, আর কী পড়া বাকি—সবকিছু বাংলায়, স্পয়লার আপনার নিয়ন্ত্রণে।</p>
+        <div class="actions"><a class="button" href="/my-hub/">আমার হাব শুরু করুন</a><a class="text-link" href="#briefing">আজকের ব্রিফিং <span aria-hidden="true">↓</span></a></div>
+        <ul class="home-proof"><li>অ্যাকাউন্ট লাগে না</li><li>কোনো ট্র্যাকিং নেই</li><li>সবকিছু এই ডিভাইসেই থাকে</li></ul>
+      </div>
+      <figure class="home-hero-visual">
+        <img src="https://www.rockstargames.com/VI/_next/static/media/Jason_Lucia_Rooftop_landscape.0c6p5do~-8~7..jpg?akim=1&imdensity=1&imwidth=1280" alt="রুফটপে জেসন ও লুসিয়ার অফিসিয়াল GTA VI আর্টওয়ার্ক" width="1280" height="720" decoding="async" />
+        <figcaption><span>আজকের শুরু</span><strong>{lead.title}</strong><a href={`/news/${lead.slug}/`}>সংক্ষিপ্ত ব্রিফিং পড়ুন →</a><small>© Rockstar Games / Take-Two Interactive</small></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="home-jump" aria-label="দ্রুত শুরু"><div class="container"><a href="/guides/first-session-settings/"><span>01</span><strong>প্রথমবার খেলছি</strong><small>সেটিংস চেকলিস্ট</small></a><a href="/news/"><span>02</span><strong>কী নতুন জানতে চাই</strong><small>যাচাইকৃত ব্রিফিং</small></a><a href="/search/"><span>03</span><strong>কিছু খুঁজছি</strong><small>সমস্ত কনটেন্টে search</small></a><a href="/my-hub/"><span>04</span><strong>পরে পড়ার জন্য রাখব</strong><small>ব্যক্তিগত হাব</small></a></div></nav>
+
+  <section class="section container home-briefing" id="briefing">
+    <div class="section-heading"><div><p class="kicker">আজকের ব্রিফিং</p><h2>যা জানা সত্যিই দরকার</h2></div><a class="text-link" href="/news/">সব যাচাইকৃত খবর →</a></div>
+    <div class="article-grid home-story-grid">{articles.slice(0, 3).map((article, index) => <ArticleCard article={article} featured={index === 0} />)}</div>
+  </section>
+
+  <section class="home-useful">
+    <div class="container home-useful-grid">
+      <div class="home-useful-heading"><p class="kicker">খেলার পাশে রাখুন</p><h2>তিনটি গাইড.<br />একটি ভালো শুরু.</h2><p>দীর্ঘ walkthrough নয়—প্রথম সেশনে যে সিদ্ধান্তগুলো কাজে লাগে, শুধু সেগুলো।</p><a class="text-link" href="/guides/">সব গাইড দেখুন →</a></div>
+      <ol class="home-guide-list">{usefulGuides.map((guide, index) => <li><span>0{index + 1}</span><div><small>{guide.readTime} · স্পয়লার {guide.spoilerLevel}</small><h3><a href={`/guides/${guide.slug}/`}>{guide.title}</a></h3><p>{guide.outcomes.join(' · ')}</p></div></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section container home-return">
+    <div class="home-return-copy"><p class="kicker">ফিরে আসার কারণ</p><h2>আপনার GTA VI হাব,<br />আপনার মতো করে।</h2><p>কাজের লেখা সেভ করুন, প্রথম সেশনের প্রস্তুতি টিক দিন, আর পরেরবার ঠিক সেখান থেকেই শুরু করুন। কোনো অ্যাকাউন্ট বা ইমেইল নয়—তথ্য শুধু আপনার ব্রাউজারে।</p><a class="button" href="/my-hub/">আমার হাব খুলুন</a></div>
+    <div class="hub-preview" aria-hidden="true"><div class="hub-preview-top"><span>আমার হাব</span><b>২ / ৪ প্রস্তুত</b></div><div class="preview-progress"><i></i></div><ul><li class="done"><span>✓</span> সাবটাইটেল ও UI ঠিক করেছি</li><li class="done"><span>✓</span> আলাদা সেভ পরিকল্পনা করেছি</li><li><span>○</span> স্পয়লার পছন্দ ঠিক করব</li><li><span>○</span> দরকারি গাইড সেভ করব</li></ul></div>
+  </section>
+
+  <section class="home-trust"><div class="container"><div><strong>মূল উৎস</strong><span>প্রতিটি দাবির পাশে</span></div><div><strong>স্পয়লার আগে জানুন</strong><span>ক্লিকের আগেই লেবেল</span></div><div><strong>হালনাগাদ দৃশ্যমান</strong><span>পুরোনো তথ্য লুকানো নয়</span></div><div><strong>বাংলা, সরাসরি</strong><span>অনুবাদের মতো শোনায় না</span></div></div></section>
+</BaseLayout>
