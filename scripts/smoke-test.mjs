@@ -22,7 +22,7 @@ async function waitUntilReady() {
 
 try {
   await waitUntilReady();
-  const routes = ['/', '/news/', '/guides/', '/map/', '/database/', '/search/', '/community/'];
+  const routes = ['/', '/news/', '/guides/', '/map/', '/database/', '/search/', '/community/', '/my-hub/'];
   for (const route of routes) {
     const response = await fetch(`${origin}${route}`);
     const body = await response.text();
@@ -35,14 +35,14 @@ try {
   const payload = await health.json();
   if (payload.status !== 'ok' || payload.writes !== 'disabled') throw new Error('health.json has an unexpected contract');
 
-  for (const script of ['/scripts/search.js', '/scripts/database.js', '/scripts/community.js']) {
+  for (const script of ['/scripts/search.js', '/scripts/database.js', '/scripts/community.js', '/scripts/library.js']) {
     const response = await fetch(`${origin}${script}`);
     if (!response.ok || !(await response.text()).includes('document.querySelector')) throw new Error(`${script} failed the asset smoke check`);
   }
 
   const missing = await fetch(`${origin}/definitely-not-a-real-page/`);
   if (missing.status !== 404 || !(await missing.text()).includes('noindex, follow')) throw new Error('404 behavior failed the smoke check');
-  console.log(`End-to-end smoke test passed for ${routes.length} routes, health, three interactive assets, CSP, and 404 handling.`);
+  console.log(`End-to-end smoke test passed for ${routes.length} routes, health, four interactive assets, CSP, and 404 handling.`);
 } finally {
   server.kill('SIGTERM');
 }

@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [community, search, privacy, header] = await Promise.all([
+const [community, search, privacy, header, myHub, library] = await Promise.all([
   read('../src/pages/community/index.astro'),
   read('../src/pages/search/index.astro'),
   read('../src/pages/privacy/index.astro'),
   read('../src/components/Header.astro'),
+  read('../src/pages/my-hub/index.astro'),
+  read('../public/scripts/library.js'),
 ]);
 
 test('community intake has consent, validation, and no site write endpoint', () => {
@@ -32,4 +34,14 @@ test('search remains readable without JavaScript and is globally discoverable', 
   assert.match(search, /<noscript>/);
   assert.match(search, /data-search-item/);
   assert.match(header, /\/search\//);
+});
+
+test('personal hub stores reading and checklist state locally without an account or network write', () => {
+  assert.match(myHub, /data-hub-checklist/);
+  assert.match(myHub, /data-saved-list/);
+  assert.match(myHub, /কোনো অ্যাকাউন্ট, sync বা tracking নেই/);
+  assert.match(library, /localStorage/);
+  assert.doesNotMatch(library, /fetch\(|XMLHttpRequest|sendBeacon/);
+  assert.match(privacy, /“পরে পড়ব” তালিকা/);
+  assert.match(header, /\/my-hub\//);
 });

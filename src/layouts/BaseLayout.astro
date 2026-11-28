@@ -7,6 +7,8 @@ import '../styles/guides.css';
 import '../styles/data-library.css';
 import '../styles/community-search.css';
 import '../styles/artwork-gallery.css';
+import '../styles/home.css';
+import '../styles/my-hub.css';
 
 interface Props {
   title: string;
@@ -68,5 +70,6 @@ const socialImage = new URL('/og-default.svg', Astro.site ?? Astro.url.origin);
     <Header />
     <main id="content"><slot /></main>
     <Footer />
+    <script is:inline src="/scripts/library.js" defer></script>
   </body>
 </html>

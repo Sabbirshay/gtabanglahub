@@ -32,6 +32,7 @@ const monogram = article.category.split(' ').map((word) => word[0]).join('').sli
 ---
 
 <article class:list={['article-card', { featured, 'has-photo': artwork }]}> 
+  <button class="save-button" type="button" data-save-item data-save-id={`news:${article.slug}`} data-save-title={article.title} data-save-href={`/news/${article.slug}/`} data-save-type="খবর" aria-pressed="false">পরে পড়ব</button>
   <div class:list={['card-art', { 'card-art-type': !artwork }]}> 
     {artwork ? (
       <img

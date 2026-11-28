@@ -48,7 +48,8 @@ test('CI includes the registry audit and the repository has an explicit asset po
 });
 
 test('official artwork is narrowly allowlisted, attributed, remote, and not bundled', () => {
-  assert.match(homePage, /OfficialArtworkGallery/);
+  assert.match(homePage, /home-hero-visual/);
+  assert.match(homePage, /© Rockstar Games \/ Take-Two Interactive/);
   assert.equal((artworkGallery.match(/https:\/\/www\.rockstargames\.com\/VI\/_next\/static\/media\//g) ?? []).length, 3);
   assert.match(artworkGallery, /© Rockstar Games \/ Take-Two Interactive/);
   assert.match(artworkGallery, /loading="lazy"/);
